@@ -1,6 +1,6 @@
 services:
   server:
-    image: "docker.io/openwrt/asu:latest"
+    image: "asu:1.0.0"
     build:
       context: .
       dockerfile: Containerfile
@@ -12,12 +12,12 @@ services:
       - ./asu.toml:/app/asu.toml:ro
       - ./public/store:/public/store:ro
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8100:8000"
     depends_on:
       - redis
 
   worker:
-    image: "docker.io/openwrt/asu:latest"
+    image: "asu:1.0.0"
     build:
       context: .
       dockerfile: Containerfile
